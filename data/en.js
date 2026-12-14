@@ -51,13 +51,14 @@ window.ROADMAP_DATA.en = {
     trackABtn: "Track A: Corporate / Hiring",
     trackBBtn: "Track B: Local SMBs / Tourism",
     coursesTitle: "Curated Beginner Courses (Free + 1 Budget Pick)",
-    coursesSub: "90% of this roadmap is completely free. Fluent Spanish is a huge edge — the list includes official free Spanish-language tracks alongside simple English resources.",
+    coursesSub: "90% of this roadmap is completely free. All learning resources prioritize English and Ukrainian — use built-in captions or Chrome page translation whenever helpful.",
     udemyWarning: "Tip on the Udemy course (Arnold Oberleiter): it's a very practical course (~14.5h, 4.6★), but never buy it at full price (€80+) — Udemy runs €10–15 sales weekly. Start it in Month 2 after finishing the free n8n Academy Foundations so the basics feel natural.",
     courseFilters: [
       { id: "all", label: "All" },
       { id: "free", label: "100% Free" },
       { id: "paid", label: "Budget (€10–15)" },
-      { id: "es", label: "In Spanish (ES)" }
+      { id: "ua", label: "Ukrainian (UA)" },
+      { id: "en", label: "English (EN)" }
     ],
     tipPrefix: "Tip:",
     openResource: "Open resource ↗",
@@ -95,10 +96,10 @@ window.ROADMAP_DATA.en = {
     steps: [
       {
         id: "d0s1",
-        title: "1. Watch a 15-min n8n intro in Spanish",
+        title: "1. Watch a 15-min n8n beginner intro (UA / EN)",
         desc: "See visual workflow blocks snapping together without traditional coding — instantly removes the fear of IT.",
-        linkText: "Open YouTube intro (ES) ↗",
-        url: "https://www.youtube.com/results?search_query=que+es+n8n+desde+cero+principiantes"
+        linkText: "Open YouTube intro (UA) ↗",
+        url: "https://www.youtube.com/results?search_query=n8n+%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D1%8E+%D0%B4%D0%BB%D1%8F+%D0%BF%D0%BE%D1%87%D0%B0%D1%82%D0%BA%D1%96%D0%B2%D1%86%D1%96%D0%B2"
       },
       {
         id: "d0s2",
@@ -175,7 +176,7 @@ window.ROADMAP_DATA.en = {
           ],
           practice: "Create a sheet with 10 sample travel inquiries: have n8n route budgets > €2000 to a VIP branch and smaller requests to a standard branch.",
           check: "You can build a 3-way routing workflow from scratch without following a video step-by-step.",
-          resource: { name: "YouTube ES: Curso de n8n desde cero (Logic & Sheets)", url: "https://www.youtube.com/results?search_query=curso+n8n+desde+cero+if+switch+google+sheets", tag: "Free · ES" }
+          resource: { name: "YouTube UA: n8n for Beginners (Nodes, Logic & Google Sheets)", url: "https://www.youtube.com/results?search_query=n8n+%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D1%8E+%D0%B4%D0%BB%D1%8F+%D0%BF%D0%BE%D1%87%D0%B0%D1%82%D0%BA%D1%96%D0%B2%D1%86%D1%96%D0%B2", tag: "Free · UA" }
         },
         {
           id: "m1w4",
@@ -194,7 +195,7 @@ window.ROADMAP_DATA.en = {
       ],
       courses: [
         { name: "n8n Academy — Foundations & Connected Workflows", tag: "Free · EN", url: "https://learn.n8n.io" },
-        { name: "YouTube ES: Curso de n8n desde cero", tag: "Free · ES", url: "https://www.youtube.com/results?search_query=curso+n8n+desde+cero+principiantes" },
+        { name: "YouTube UA: n8n Beginner Tutorials in Ukrainian", tag: "Free · UA", url: "https://www.youtube.com/results?search_query=n8n+%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D1%8E+%D0%B4%D0%BB%D1%8F+%D0%BF%D0%BE%D1%87%D0%B0%D1%82%D0%BA%D1%96%D0%B2%D1%86%D1%96%D0%B2" },
         { name: "Postman Academy — API Fundamentals", tag: "Free · EN", url: "https://academy.postman.com/" },
         { name: "W3Schools — JSON Introduction", tag: "Free · EN", url: "https://www.w3schools.com/js/js_json_intro.asp" }
       ]
@@ -324,7 +325,7 @@ window.ROADMAP_DATA.en = {
           ],
           practice: "Create 2–3 short Spanish PDFs (tour prices, check-in rules, cancellation policy) and automate loading them into Supabase from Google Drive.",
           check: "Dropping a new PDF into Google Drive populates searchable chunks in Supabase within 15 seconds.",
-          resource: { name: "YouTube ES: RAG con n8n y Supabase paso a paso", url: "https://www.youtube.com/results?search_query=n8n+supabase+rag+tutorial+español", tag: "Free · ES" }
+          resource: { name: "YouTube EN: n8n + Supabase RAG Step-by-Step", url: "https://www.youtube.com/results?search_query=n8n+supabase+rag+ai+agent+tutorial+beginners", tag: "Free · EN" }
         },
         {
           id: "m3w3",
@@ -357,7 +358,7 @@ window.ROADMAP_DATA.en = {
       ],
       courses: [
         { name: "Udemy: RAG & AI Agents Sections (A. Oberleiter)", tag: "€10–15 · EN", url: "https://www.udemy.com/course/ai-automation-build-llm-apps-ai-agents-with-n8n-apis/" },
-        { name: "YouTube ES: RAG y Agentes IA con n8n + Supabase", tag: "Free · ES", url: "https://www.youtube.com/results?search_query=n8n+supabase+rag+tutorial+español" },
+        { name: "YouTube UA: No-Code AI Agents in n8n (Ukrainian)", tag: "Free · UA", url: "https://www.youtube.com/results?search_query=n8n+AI+%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%B8+%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D1%8E" },
         { name: "Supabase AI & pgvector Quickstart", tag: "Free · EN", url: "https://supabase.com/docs/guides/ai" }
       ]
     },
@@ -383,7 +384,7 @@ window.ROADMAP_DATA.en = {
           title: "Track A — Salaried Jobs / Consulting (Microsoft Power Platform)",
           desc: "Best if targeting a full-time remote/hybrid contract at a Spanish company or consultancy. Demand for Junior Power Platform specialists in Spain is steady, and n8n workflow logic transfers in 1–2 weeks.",
           roles: "Target roles: Junior Power Platform Consultant, Automation Specialist, Digital Operations.",
-          tip: "Microsoft Learn's official PL-900 path is 100% free and fully available in Spanish."
+          tip: "Microsoft Learn's official PL-900 path is 100% free in English (and includes a built-in language switcher on the page)."
         },
         B: {
           title: "Track B — Local Spanish SMBs / Tourism / Freelance (WhatsApp + CRM)",
@@ -405,7 +406,7 @@ window.ROADMAP_DATA.en = {
           ],
           practice: "Deploy n8n on a VPS, import your Month 1–3 flows, and intentionally break one node to verify your Telegram alert fires.",
           check: "Close your laptop, message your bot from your phone, and get an answer in under 3 seconds.",
-          resource: { name: "YouTube ES: Instalar n8n en VPS barato paso a paso", url: "https://www.youtube.com/results?search_query=instalar+n8n+vps+hostinger+hetzner+español", tag: "Free · ES" }
+          resource: { name: "YouTube EN: Self-Host n8n on a Budget VPS Step-by-Step", url: "https://www.youtube.com/results?search_query=self+host+n8n+vps+hetzner+hostinger+step+by+step", tag: "Free · EN" }
         },
         {
           id: "m4w2",
@@ -431,9 +432,9 @@ window.ROADMAP_DATA.en = {
             "Understanding business sales pipelines (Leads → Deals → Tasks)",
             "Spanish GDPR basics (never expose customer PII in public logs)"
           ],
-          practice: "Track A: finish the first Spanish PL-900 modules and build a test Cloud Flow. Track B: create a free HubSpot tourism pipeline and connect it to n8n.",
+          practice: "Track A: finish the first PL-900 modules on Microsoft Learn and build a test Cloud Flow. Track B: create a free HubSpot tourism pipeline and connect it to n8n.",
           check: "You can navigate your chosen track's core tools and explain how they fit a company's operations.",
-          resource: { name: "Microsoft Learn PL-900 (ES) / HubSpot Academy (ES)", url: "https://learn.microsoft.com/es-es/training/paths/power-platform-fundamentals/", tag: "Free · ES" }
+          resource: { name: "Microsoft Learn — PL-900 Power Platform Fundamentals", url: "https://learn.microsoft.com/en-us/training/paths/power-platform-fundamentals/", tag: "Free · EN" }
         },
         {
           id: "m4w4",
@@ -447,12 +448,12 @@ window.ROADMAP_DATA.en = {
           ],
           practice: "Add clear Spanish Sticky Notes explaining each section of your workflow, add duplicate contact detection, and test 20 rapid requests.",
           check: "Your workflow is clean, readable by another human, never duplicates CRM records, and stays cost-capped.",
-          resource: { name: "HubSpot Academy (Free in Spanish)", url: "https://academy.hubspot.es/", tag: "Free · ES" }
+          resource: { name: "HubSpot Academy — Free CRM & Operations Courses", url: "https://academy.hubspot.com/", tag: "Free · EN" }
         }
       ],
       courses: [
-        { name: "Track A: Microsoft Learn PL-900 (In Spanish!)", tag: "Free · ES", url: "https://learn.microsoft.com/es-es/training/paths/power-platform-fundamentals/" },
-        { name: "Track B: HubSpot Academy (In Spanish!)", tag: "Free · ES", url: "https://academy.hubspot.es/" },
+        { name: "Track A: Microsoft Learn — PL-900 Power Platform", tag: "Free · EN", url: "https://learn.microsoft.com/en-us/training/paths/power-platform-fundamentals/" },
+        { name: "Track B: HubSpot Academy — CRM & Ops", tag: "Free · EN", url: "https://academy.hubspot.com/" },
         { name: "n8n Docs — Code Node & Error Handling", tag: "Free · EN", url: "https://docs.n8n.io/code/code-node/" }
       ]
     },
@@ -637,23 +638,23 @@ window.ROADMAP_DATA.en = {
       cost: "paid",
       costLabel: "~€10–15 (on sale)",
       lang: "en",
-      langLabel: "EN + ES/EN subs",
+      langLabel: "EN + EN/UA subs",
       month: "Months 2–4",
       desc: "High-impact hands-on video course (~14.5h, ~4.6★): n8n, APIs, OpenAI, Claude, RAG, MCP, AI Agents, and real business pipelines (Gmail, Airtable, knowledge bases).",
-      tip: "Only buy during Udemy's regular €10–15 sales and enable Spanish subtitles. Start in Month 2.",
+      tip: "Only buy during Udemy's regular €10–15 sales and turn on English captions if helpful. Start in Month 2.",
       url: "https://www.udemy.com/course/ai-automation-build-llm-apps-ai-agents-with-n8n-apis/"
     },
     {
-      title: "Curso de n8n desde CERO (Spanish YouTube Courses)",
-      provider: "YouTube · Spanish Creators",
+      title: "YouTube in Ukrainian: n8n & AI Agents from Scratch",
+      provider: "YouTube · Ukrainian Creators",
       cost: "free",
       costLabel: "100% Free",
-      lang: "es",
-      langLabel: "ES (Spanish)",
+      lang: "ua",
+      langLabel: "UA (Ukrainian)",
       month: "Months 1–4",
-      desc: "Full 3–6 hour beginner courses in Spanish focused on local businesses, WhatsApp, Gmail, Google Sheets, CRMs, and AI Agents.",
-      tip: "Great way to pick up the exact Spanish business vocabulary used with clients and interviewers.",
-      url: "https://www.youtube.com/results?search_query=curso+n8n+desde+cero+principiantes+ia"
+      desc: "Step-by-step tutorials in Ukrainian covering the n8n editor, JSON, Expressions, ChatGPT/Claude connections, Telegram bots, Google Sheets, and no-code AI Agents.",
+      tip: "Great zero-friction starting point in native Ukrainian before switching to English docs.",
+      url: "https://www.youtube.com/results?search_query=n8n+%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D1%8E+%D0%B4%D0%BB%D1%8F+%D0%BF%D0%BE%D1%87%D0%B0%D1%82%D0%BA%D1%96%D0%B2%D1%86%D1%96%D0%B2"
     },
     {
       title: "Postman Academy — API Fundamentals",
@@ -673,7 +674,7 @@ window.ROADMAP_DATA.en = {
       cost: "free",
       costLabel: "100% Free",
       lang: "en",
-      langLabel: "EN + ES subs",
+      langLabel: "EN + EN subs",
       month: "Month 2",
       desc: "Classic 1.5-hour short course: writing reliable system prompts, forcing strict JSON outputs, classifying, and extracting data without hallucinations.",
       tip: "Ignore the word \"Developers\" — skip the Python wrapper and apply the exact prompt techniques directly in n8n.",
@@ -684,12 +685,12 @@ window.ROADMAP_DATA.en = {
       provider: "Microsoft Learn (Official)",
       cost: "free",
       costLabel: "100% Free",
-      lang: "es",
-      langLabel: "ES (Spanish)",
+      lang: "en",
+      langLabel: "EN (official)",
       month: "Month 4 (Track A)",
-      desc: "Official Spanish learning path covering Power Automate, Copilot Studio, and Dataverse. Top entry path into Spanish enterprises and consultancies.",
+      desc: "Official Microsoft learning path covering Power Automate, Copilot Studio, and Dataverse. Top entry path into enterprises and consultancies.",
       tip: "Power Automate logic mirrors n8n closely — after 3 months of n8n, it clicks fast.",
-      url: "https://learn.microsoft.com/es-es/training/paths/power-platform-fundamentals/"
+      url: "https://learn.microsoft.com/en-us/training/paths/power-platform-fundamentals/"
     },
     {
       title: "freeCodeCamp — n8n Course for Beginners",
@@ -697,7 +698,7 @@ window.ROADMAP_DATA.en = {
       cost: "free",
       costLabel: "100% Free",
       lang: "en",
-      langLabel: "EN + auto ES subs",
+      langLabel: "EN + auto UA subs",
       month: "Months 1–3",
       desc: "Full-length ad-free video course covering n8n fundamentals, REST APIs, OAuth2, and building AI agents from scratch.",
       tip: "Excellent 100% free alternative or companion to the Udemy course.",
@@ -708,12 +709,12 @@ window.ROADMAP_DATA.en = {
       provider: "HubSpot",
       cost: "free",
       costLabel: "100% Free",
-      lang: "es",
-      langLabel: "ES (Spanish)",
+      lang: "en",
+      langLabel: "EN (official)",
       month: "Month 4 (Track B)",
-      desc: "Free Spanish courses explaining CRM pipelines, leads, deals, and customer service automation for small and mid-sized businesses.",
+      desc: "Free courses explaining CRM pipelines, leads, deals, and customer service automation for small and mid-sized businesses.",
       tip: "Helps you speak business owners' language (sales & retention), not just tech jargon.",
-      url: "https://academy.hubspot.es/"
+      url: "https://academy.hubspot.com/"
     },
     {
       title: "Supabase AI & pgvector Documentation",
