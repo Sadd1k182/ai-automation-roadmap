@@ -2,7 +2,7 @@ window.ROADMAP_DATA = window.ROADMAP_DATA || {};
 
 window.ROADMAP_DATA.uk = {
   langCode: "uk",
-  brandTitle: "AI Automation · План навчання",
+  brandTitle: "AI Automation",
   heroTitle: "План навчання: AI-автоматизація (6 місяців)",
   heroSubtitle: "Структурований навчальний гід для старту без досвіду в IT: базові інтеграції (JSON, API, Webhooks), n8n, робота з LLM, бази знань (RAG) і підготовка практичних проєктів для віддаленої роботи в Іспанії.",
   ui: {
@@ -17,8 +17,8 @@ window.ROADMAP_DATA.uk = {
     syncUndoneToast: "Попередній прогрес повернуто.",
     manualCopyPrompt: "Скопіюй це посилання / текст вручну:",
     dismiss: "Закрити",
-    themeLight: "☀️ Світла",
-    themeDark: "🌙 Темна",
+    themeLight: "Увімкнути світлу тему",
+    themeDark: "Увімкнути темну тему",
     tabs: [
       { id: "roadmap", label: "1. План на 6 місяців (24 тижні)" },
       { id: "courses", label: "2. Де вчитись (Курси)" },

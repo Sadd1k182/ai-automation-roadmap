@@ -131,8 +131,7 @@ button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .brand-mark {
@@ -164,12 +163,16 @@ button {
   font-weight: 700;
   color: var(--text);
   letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .top-controls {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .lang-switch {
@@ -185,36 +188,49 @@ button {
   border: none;
   background: transparent;
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 700;
+  line-height: 1;
   padding: 5px 10px;
   border-radius: 999px;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  opacity: 0.7;
+  transition: background 0.15s, color 0.15s, opacity 0.15s;
+}
+
+.lang-btn:hover {
+  opacity: 0.95;
 }
 
 .lang-btn[aria-pressed="true"] {
   background: var(--primary);
   color: var(--primary-fg);
+  opacity: 1;
 }
 
-.icon-pill-btn {
+.icon-circle-btn {
+  width: 34px;
+  height: 34px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
-  font-size: 13px;
-  font-weight: 600;
-  padding: 5px 12px;
+  padding: 0;
   border-radius: 999px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  transition: border-color 0.15s;
+  justify-content: center;
+  transition: border-color 0.15s, color 0.15s;
 }
 
-.icon-pill-btn:hover {
+.icon-circle-btn svg {
+  width: 17px;
+  height: 17px;
+}
+
+.icon-circle-btn:hover {
   border-color: var(--primary);
+  color: var(--primary);
 }
 
 /* ================= SYNC BANNER ================= */

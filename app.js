@@ -20,6 +20,11 @@
 
   const WEEK_IDS = SYNC_IDS.slice(3);
 
+  const THEME_ICONS = {
+    sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>',
+    moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+  };
+
   const STAT_ICONS = {
     clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     dollar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M16 7.5c0-1.9-1.8-3.5-4-3.5s-4 1.6-4 3.5S9.8 11 12 11s4 1.6 4 3.5S14.2 18 12 18s-4-1.6-4-3.5"/></svg>',
@@ -218,8 +223,10 @@
 
     const theme = document.documentElement.getAttribute("data-theme") || "light";
     const themeBtn = document.getElementById("theme-toggle");
-    themeBtn.textContent = theme === "dark" ? d.ui.themeLight : d.ui.themeDark;
-    themeBtn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+    const themeLabel = theme === "dark" ? d.ui.themeLight : d.ui.themeDark;
+    themeBtn.innerHTML = theme === "dark" ? THEME_ICONS.sun : THEME_ICONS.moon;
+    themeBtn.setAttribute("aria-label", themeLabel);
+    themeBtn.setAttribute("title", themeLabel);
 
     const banner = document.getElementById("sync-banner");
     if (state.syncRestored) {
