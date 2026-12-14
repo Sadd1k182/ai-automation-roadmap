@@ -36,7 +36,8 @@
     activeDemoIdx: 0,
     completed: {},
     expandedWeeks: { m1w1: true },
-    syncRestored: false
+    syncRestored: false,
+    preSyncBackup: null
   };
 
   let toastTimer = null;
@@ -48,6 +49,16 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  function safeUrl(raw) {
+    try {
+      const parsed = new URL(String(raw));
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+        return escapeHtml(parsed.href);
+      }
+    } catch (e) {}
+    return "#";
   }
 
   function safeGet(key, fallback) {
@@ -62,13 +73,53 @@
   function safeSet(key, value) {
     try {
       localStorage.setItem(key, value);
-    } catch (e) {
-      // Ignore storage quota or private browsing errors
-    }
+    } catch (e) {}
   }
 
   function getData() {
     return (window.ROADMAP_DATA && window.ROADMAP_DATA[state.lang]) || window.ROADMAP_DATA.uk;
+  }
+
+  function restoreFocus(selector) {
+    if (!selector) return;
+    const el = document.querySelector(selector);
+    if (el && typeof el.focus === "function") el.focus();
+  }
+
+  function saveProgress() {
+    safeSet(STORAGE_KEYS.progress, JSON.stringify(state.completed));
+  }
+
+  function applyHashSync() {
+    const hash = window.location.hash || "";
+    const match = hash.match(/^#p=([01]{27})-([AB])$/);
+    if (!match) return false;
+
+    const bits = match[1];
+    const track = match[2];
+    const restored = {};
+    SYNC_IDS.forEach((id, idx) => {
+      if (bits[idx] === "1") restored[id] = true;
+    });
+
+    const hadExisting = Object.values(state.completed).some(Boolean);
+    state.preSyncBackup = hadExisting
+      ? { completed: { ...state.completed }, track: state.activeTrack }
+      : null;
+
+    state.completed = restored;
+    state.activeTrack = track;
+    state.syncRestored = true;
+    saveProgress();
+    safeSet(STORAGE_KEYS.track, track);
+
+    try {
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+    } catch (e) {}
+
+    return true;
   }
 
   function loadState() {
@@ -81,36 +132,14 @@
     try {
       const raw = safeGet(STORAGE_KEYS.progress, "{}");
       const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === "object") {
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
         state.completed = parsed;
       }
     } catch (e) {
       state.completed = {};
     }
 
-    // Check URL hash sync (#p=<27 bits>-<A|B>)
-    const hash = window.location.hash || "";
-    const match = hash.match(/^#p=([01]{27})-([AB])$/);
-    if (match) {
-      const bits = match[1];
-      const track = match[2];
-      const restored = {};
-      SYNC_IDS.forEach((id, idx) => {
-        if (bits[idx] === "1") restored[id] = true;
-      });
-      state.completed = restored;
-      state.activeTrack = track;
-      state.syncRestored = true;
-      saveProgress();
-      safeSet(STORAGE_KEYS.track, track);
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, "", window.location.pathname + window.location.search);
-      }
-    }
-  }
-
-  function saveProgress() {
-    safeSet(STORAGE_KEYS.progress, JSON.stringify(state.completed));
+    applyHashSync();
   }
 
   function buildSyncUrl() {
@@ -146,17 +175,38 @@
     ta.style.position = "fixed";
     ta.style.opacity = "0";
     document.body.appendChild(ta);
+    ta.focus();
     ta.select();
+    ta.setSelectionRange(0, text.length);
+
+    let ok = false;
     try {
-      document.execCommand("copy");
-      showToast(successMsg);
+      ok = document.execCommand("copy");
     } catch (e) {
-      showToast(text);
+      ok = false;
     }
     document.body.removeChild(ta);
+
+    if (ok) {
+      showToast(successMsg);
+    } else {
+      window.prompt(getData().ui.manualCopyPrompt, text);
+    }
   }
 
-  /* ================= RENDER HELPERS ================= */
+  function selectMonth(monthId, focusSelector) {
+    const d = getData();
+    if (monthId < 1 || monthId > d.months.length) return;
+    state.activeMonthId = monthId;
+    const firstWeek = `m${monthId}w1`;
+    if (state.expandedWeeks[firstWeek] === undefined) {
+      state.expandedWeeks[firstWeek] = true;
+    }
+    renderMonthSelector();
+    renderMonthDetail();
+    restoreFocus(focusSelector);
+  }
+
   function renderTopBar() {
     const d = getData();
     document.documentElement.lang = d.langCode;
@@ -169,16 +219,35 @@
     const theme = document.documentElement.getAttribute("data-theme") || "light";
     const themeBtn = document.getElementById("theme-toggle");
     themeBtn.textContent = theme === "dark" ? d.ui.themeLight : d.ui.themeDark;
+    themeBtn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
 
     const banner = document.getElementById("sync-banner");
     if (state.syncRestored) {
       banner.classList.remove("hidden");
       banner.innerHTML = `
         <span>✅ ${escapeHtml(d.ui.syncRestoredBanner)}</span>
-        <button type="button" class="link-btn" id="dismiss-sync">${escapeHtml(d.ui.dismiss)}</button>
+        <span class="sync-banner-actions">
+          ${state.preSyncBackup ? `<button type="button" class="link-btn" id="undo-sync">${escapeHtml(d.ui.undoSync)}</button>` : ""}
+          <button type="button" class="link-btn" id="dismiss-sync">${escapeHtml(d.ui.dismiss)}</button>
+        </span>
       `;
+      const undoBtn = document.getElementById("undo-sync");
+      if (undoBtn) {
+        undoBtn.addEventListener("click", () => {
+          if (!state.preSyncBackup) return;
+          state.completed = { ...state.preSyncBackup.completed };
+          state.activeTrack = state.preSyncBackup.track;
+          state.preSyncBackup = null;
+          state.syncRestored = false;
+          saveProgress();
+          safeSet(STORAGE_KEYS.track, state.activeTrack);
+          renderAll();
+          showToast(getData().ui.syncUndoneToast);
+        });
+      }
       document.getElementById("dismiss-sync").addEventListener("click", () => {
         state.syncRestored = false;
+        state.preSyncBackup = null;
         banner.classList.add("hidden");
       });
     } else {
@@ -220,33 +289,48 @@
       .join("");
   }
 
-  function renderTabs() {
+  function renderTabs(focusActive) {
     const d = getData();
     const nav = document.getElementById("main-tabs");
     nav.innerHTML = d.ui.tabs
-      .map(t => `
-        <button type="button" role="tab" class="tab-btn" data-tab="${t.id}" aria-selected="${t.id === state.activeTab ? "true" : "false"}">
-          ${escapeHtml(t.label)}
-        </button>
-      `)
+      .map(t => {
+        const selected = t.id === state.activeTab;
+        return `
+          <button type="button" role="tab" id="tab-${t.id}" class="tab-btn" data-tab="${t.id}"
+            aria-controls="panel-${t.id}" aria-selected="${selected ? "true" : "false"}" tabindex="${selected ? "0" : "-1"}">
+            ${escapeHtml(t.label)}
+          </button>
+        `;
+      })
       .join("");
 
-    nav.querySelectorAll(".tab-btn").forEach(btn => {
+    const tabIds = d.ui.tabs.map(t => t.id);
+
+    nav.querySelectorAll(".tab-btn").forEach((btn, idx) => {
       btn.addEventListener("click", () => {
         state.activeTab = btn.dataset.tab;
-        syncTabVisibility();
-        renderTabs();
+        renderTabs(true);
+      });
+      btn.addEventListener("keydown", e => {
+        let nextIdx = null;
+        if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabIds.length;
+        else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabIds.length) % tabIds.length;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = tabIds.length - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          state.activeTab = tabIds[nextIdx];
+          renderTabs(true);
+        }
       });
     });
 
-    syncTabVisibility();
-  }
-
-  function syncTabVisibility() {
     ["roadmap", "courses", "glossary", "practice"].forEach(id => {
       const panel = document.getElementById(`panel-${id}`);
       if (panel) panel.classList.toggle("hidden", id !== state.activeTab);
     });
+
+    if (focusActive) restoreFocus(`#tab-${state.activeTab}`);
   }
 
   function renderDay0() {
@@ -256,15 +340,13 @@
     const container = document.getElementById("day0-card");
 
     container.innerHTML = `
-      <div class="day0-header">
-        <div class="day0-title-wrap">
-          <div class="badge-row">
-            <span class="chip chip-blue">${escapeHtml(d0.badge)}</span>
-            <span class="chip ${done === d0.steps.length ? "chip-green" : "chip-neutral"}">${escapeHtml(d0.doneCount(done, d0.steps.length))}</span>
-          </div>
-          <h2 class="day0-title">${escapeHtml(d0.title)}</h2>
-          <p class="day0-sub">${escapeHtml(d0.sub)}</p>
+      <div class="day0-title-wrap">
+        <div class="badge-row">
+          <span class="chip chip-blue">${escapeHtml(d0.badge)}</span>
+          <span class="chip ${done === d0.steps.length ? "chip-green" : "chip-neutral"}">${escapeHtml(d0.doneCount(done, d0.steps.length))}</span>
         </div>
+        <h2 class="day0-title">${escapeHtml(d0.title)}</h2>
+        <p class="day0-sub">${escapeHtml(d0.sub)}</p>
       </div>
       <div class="day0-steps">
         ${d0.steps.map(step => {
@@ -276,7 +358,7 @@
                 <span class="day0-step-title">${escapeHtml(step.title)}</span>
               </label>
               <p class="day0-step-desc">${escapeHtml(step.desc)}</p>
-              <a class="day0-step-link" href="${escapeHtml(step.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(step.linkText)}</a>
+              <a class="day0-step-link" href="${safeUrl(step.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(step.linkText)}</a>
             </div>
           `;
         }).join("")}
@@ -285,9 +367,11 @@
 
     container.querySelectorAll("[data-day0]").forEach(cb => {
       cb.addEventListener("change", () => {
-        state.completed[cb.dataset.day0] = cb.checked;
+        const id = cb.dataset.day0;
+        state.completed[id] = cb.checked;
         saveProgress();
         renderDay0();
+        restoreFocus(`[data-day0="${id}"]`);
       });
     });
   }
@@ -316,13 +400,7 @@
     container.querySelectorAll("[data-month]").forEach(btn => {
       btn.addEventListener("click", () => {
         const nextId = Number(btn.dataset.month);
-        state.activeMonthId = nextId;
-        const firstWeek = `m${nextId}w1`;
-        if (state.expandedWeeks[firstWeek] === undefined) {
-          state.expandedWeeks[firstWeek] = true;
-        }
-        renderMonthSelector();
-        renderMonthDetail();
+        selectMonth(nextId, `[data-month="${nextId}"]`);
       });
     });
   }
@@ -347,29 +425,30 @@
     const m = d.months.find(x => x.id === state.activeMonthId) || d.months[0];
     const container = document.getElementById("month-detail");
 
-    const tracksHtml = m.hasTracks && m.tracks ? (() => {
+    let tracksHtml = "";
+    if (m.tracks) {
       const tr = m.tracks[state.activeTrack] || m.tracks.B;
-      return `
+      tracksHtml = `
         <div class="track-box">
           <div class="track-header">
             <div>
               <div style="font-weight:800;font-size:14px;">${escapeHtml(d.ui.trackHeading)}</div>
-              <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(d.ui.trackSub)}</div>
+              <div class="meta-note">${escapeHtml(d.ui.trackSub)}</div>
             </div>
             <div class="pill-group">
-              <button type="button" class="pill-btn ${state.activeTrack === "A" ? "active" : ""}" data-track="A">${escapeHtml(d.ui.trackABtn)}</button>
-              <button type="button" class="pill-btn ${state.activeTrack === "B" ? "active" : ""}" data-track="B">${escapeHtml(d.ui.trackBBtn)}</button>
+              <button type="button" class="pill-btn ${state.activeTrack === "A" ? "active" : ""}" data-track="A" aria-pressed="${state.activeTrack === "A" ? "true" : "false"}">${escapeHtml(d.ui.trackABtn)}</button>
+              <button type="button" class="pill-btn ${state.activeTrack === "B" ? "active" : ""}" data-track="B" aria-pressed="${state.activeTrack === "B" ? "true" : "false"}">${escapeHtml(d.ui.trackBBtn)}</button>
             </div>
           </div>
           <div class="callout ${state.activeTrack === "A" ? "callout-blue" : "callout-green"}">
             <div style="font-weight:800;margin-bottom:4px;">${escapeHtml(tr.title)}</div>
             <div style="color:var(--text-muted);margin-bottom:6px;">${escapeHtml(tr.desc)}</div>
             <div style="font-weight:700;margin-bottom:4px;">${escapeHtml(tr.roles)}</div>
-            <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(tr.tip)}</div>
+            <div class="meta-note">${escapeHtml(tr.tip)}</div>
           </div>
         </div>
       `;
-    })() : "";
+    }
 
     const weeksHtml = m.weeks.map(w => {
       const isDone = !!state.completed[w.id];
@@ -380,8 +459,10 @@
             <input type="checkbox" class="week-check" data-week-check="${w.id}" aria-label="${escapeHtml(w.title)}" ${isDone ? "checked" : ""} />
             <div class="week-summary-area">
               <div class="week-title-row">
-                <span class="week-title" data-week-toggle="${w.id}">${escapeHtml(w.title)}</span>
-                <button type="button" class="week-expand-btn" data-week-toggle="${w.id}" aria-expanded="${isExpanded ? "true" : "false"}">
+                <button type="button" class="week-title" data-week-toggle="${w.id}" data-toggle-kind="title" aria-expanded="${isExpanded ? "true" : "false"}" aria-controls="week-body-${w.id}">
+                  ${escapeHtml(w.title)}
+                </button>
+                <button type="button" class="week-expand-btn" data-week-toggle="${w.id}" data-toggle-kind="btn" aria-expanded="${isExpanded ? "true" : "false"}" aria-controls="week-body-${w.id}">
                   ${isExpanded ? `${escapeHtml(d.ui.collapseLabel)} ▲` : `${escapeHtml(d.ui.expandLabel)} ▼`}
                 </button>
               </div>
@@ -389,7 +470,7 @@
             </div>
           </div>
           ${isExpanded ? `
-            <div class="week-body">
+            <div class="week-body" id="week-body-${w.id}">
               <div class="week-detail-grid">
                 <div class="week-subbox">
                   <div class="week-subbox-label">${escapeHtml(d.ui.topicsLabel)}</div>
@@ -397,7 +478,7 @@
                     ${w.topics.map(t => `<li>${escapeHtml(t)}</li>`).join("")}
                   </ul>
                 </div>
-                <div class="week-subbox" style="display:flex;flex-direction:column;gap:10px;">
+                <div class="week-subbox stack-sm">
                   <div>
                     <div class="week-subbox-label">${escapeHtml(d.ui.practiceLabel)}</div>
                     <div>${escapeHtml(w.practice)}</div>
@@ -409,7 +490,7 @@
                 </div>
               </div>
               <div class="week-resource-bar">
-                <span><strong>${escapeHtml(d.ui.resourceLabel)}</strong> <a href="${escapeHtml(w.resource.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(w.resource.name)} ↗</a></span>
+                <span><strong>${escapeHtml(d.ui.resourceLabel)}</strong> <a href="${safeUrl(w.resource.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(w.resource.name)} ↗</a></span>
                 <span class="chip chip-neutral">${escapeHtml(w.resource.tag)}</span>
               </div>
             </div>
@@ -437,7 +518,7 @@
       <div>
         <div class="section-kicker-row">
           <span class="section-kicker">${escapeHtml(d.ui.flowHeading)}</span>
-          <span style="font-size:12px;color:var(--text-muted);">${escapeHtml(d.ui.flowHint)}</span>
+          <span class="meta-note">${escapeHtml(d.ui.flowHint)}</span>
         </div>
         ${renderWorkflowPipeline(m.flow)}
       </div>
@@ -451,7 +532,7 @@
       <div>
         <div class="section-kicker-row">
           <span class="section-kicker">${escapeHtml(d.ui.weeksHeading)}</span>
-          <span style="font-size:12px;color:var(--text-muted);">${escapeHtml(d.ui.paceTag)}</span>
+          <span class="meta-note">${escapeHtml(d.ui.paceTag)}</span>
         </div>
         <div class="weeks-list">${weeksHtml}</div>
       </div>
@@ -461,10 +542,10 @@
           <div class="section-kicker" style="color:var(--c-green);margin-bottom:6px;">${escapeHtml(d.ui.monthProjectHeading)}</div>
           <div>${escapeHtml(m.project)}</div>
         </div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="stack-sm">
           <div class="section-kicker">${escapeHtml(d.ui.monthCoursesHeading)}</div>
           ${m.courses.map(c => `
-            <a class="resource-link-row" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">
+            <a class="resource-link-row" href="${safeUrl(c.url)}" target="_blank" rel="noopener noreferrer">
               <span>${escapeHtml(c.name)} ↗</span>
               <span class="chip chip-neutral">${escapeHtml(c.tag)}</span>
             </a>
@@ -473,57 +554,45 @@
       </div>
     `;
 
-    // Bind events
     container.querySelectorAll("[data-week-check]").forEach(cb => {
       cb.addEventListener("change", () => {
-        state.completed[cb.dataset.weekCheck] = cb.checked;
+        const id = cb.dataset.weekCheck;
+        state.completed[id] = cb.checked;
         saveProgress();
         renderHeroAndProgress();
         renderMonthSelector();
         renderMonthDetail();
+        restoreFocus(`[data-week-check="${id}"]`);
       });
     });
 
     container.querySelectorAll("[data-week-toggle]").forEach(el => {
       el.addEventListener("click", () => {
         const id = el.dataset.weekToggle;
+        const kind = el.dataset.toggleKind;
         state.expandedWeeks[id] = !state.expandedWeeks[id];
         renderMonthDetail();
+        restoreFocus(`[data-week-toggle="${id}"][data-toggle-kind="${kind}"]`);
       });
     });
 
     container.querySelectorAll("[data-track]").forEach(btn => {
       btn.addEventListener("click", () => {
-        state.activeTrack = btn.dataset.track;
+        const tr = btn.dataset.track;
+        state.activeTrack = tr;
         safeSet(STORAGE_KEYS.track, state.activeTrack);
         renderMonthDetail();
+        restoreFocus(`[data-track="${tr}"]`);
       });
     });
 
-    const prevBtn = document.getElementById("prev-month");
-    const nextBtn = document.getElementById("next-month");
-    if (prevBtn) {
-      prevBtn.addEventListener("click", () => {
-        if (state.activeMonthId > 1) {
-          state.activeMonthId -= 1;
-          const fw = `m${state.activeMonthId}w1`;
-          if (state.expandedWeeks[fw] === undefined) state.expandedWeeks[fw] = true;
-          renderMonthSelector();
-          renderMonthDetail();
-        }
-      });
-    }
-    if (nextBtn) {
-      nextBtn.addEventListener("click", () => {
-        if (state.activeMonthId < d.months.length) {
-          state.activeMonthId += 1;
-          const fw = `m${state.activeMonthId}w1`;
-          if (state.expandedWeeks[fw] === undefined) state.expandedWeeks[fw] = true;
-          renderMonthSelector();
-          renderMonthDetail();
-        }
-      });
-    }
+    document.getElementById("prev-month").addEventListener("click", () => {
+      selectMonth(state.activeMonthId - 1, state.activeMonthId - 1 > 1 ? "#prev-month" : "#next-month");
+    });
+
+    document.getElementById("next-month").addEventListener("click", () => {
+      selectMonth(state.activeMonthId + 1, state.activeMonthId + 1 < d.months.length ? "#next-month" : "#prev-month");
+    });
   }
 
   function renderCourses() {
@@ -543,11 +612,14 @@
           <p class="section-sub">${escapeHtml(d.ui.coursesSub)}</p>
         </div>
         <div class="pill-group">
-          ${d.ui.courseFilters.map(f => `
-            <button type="button" class="pill-btn ${state.activeCourseFilter === f.id ? "active" : ""}" data-course-filter="${f.id}">
-              ${escapeHtml(f.label)}
-            </button>
-          `).join("")}
+          ${d.ui.courseFilters.map(f => {
+            const active = state.activeCourseFilter === f.id;
+            return `
+              <button type="button" class="pill-btn ${active ? "active" : ""}" data-course-filter="${f.id}" aria-pressed="${active ? "true" : "false"}">
+                ${escapeHtml(f.label)}
+              </button>
+            `;
+          }).join("")}
         </div>
       </div>
 
@@ -561,15 +633,15 @@
             <div class="badge-row" style="align-items:center;">
               <span class="chip ${c.cost === "free" ? "chip-green" : "chip-amber"}">${escapeHtml(c.costLabel)}</span>
               <span class="chip ${c.lang === "es" ? "chip-orange" : "chip-blue"}">${escapeHtml(c.langLabel)}</span>
-              <span style="margin-left:auto;font-size:12px;color:var(--text-muted);font-family:ui-monospace,monospace;">${escapeHtml(c.month)}</span>
+              <span class="meta-note" style="margin-left:auto;font-family:ui-monospace,monospace;">${escapeHtml(c.month)}</span>
             </div>
             <div>
               <h3 class="item-title">${escapeHtml(c.title)}</h3>
-              <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(c.provider)}</div>
+              <div class="meta-note">${escapeHtml(c.provider)}</div>
             </div>
             <p class="item-desc">${escapeHtml(c.desc)}</p>
             <div class="tip-box"><strong>${escapeHtml(d.ui.tipPrefix)}</strong> ${escapeHtml(c.tip)}</div>
-            <a class="cta-btn" href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(d.ui.openResource)}</a>
+            <a class="cta-btn" href="${safeUrl(c.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(d.ui.openResource)}</a>
           </article>
         `).join("")}
       </div>
@@ -577,8 +649,10 @@
 
     container.querySelectorAll("[data-course-filter]").forEach(btn => {
       btn.addEventListener("click", () => {
-        state.activeCourseFilter = btn.dataset.courseFilter;
+        const nextFilter = btn.dataset.courseFilter;
+        state.activeCourseFilter = nextFilter;
         renderCourses();
+        restoreFocus(`[data-course-filter="${nextFilter}"]`);
       });
     });
   }
@@ -587,40 +661,42 @@
     const d = getData();
     const demo = d.demoCases[state.activeDemoIdx] || d.demoCases[0];
 
-    // 1. Live Interactive Demo
     const demoEl = document.getElementById("demo-container");
     demoEl.innerHTML = `
       <div>
         <div class="badge-row" style="align-items:center;margin-bottom:6px;">
           <span class="chip chip-violet">${escapeHtml(d.ui.demoBadge)}</span>
-          <span style="font-size:12px;color:var(--text-muted);">${escapeHtml(d.ui.demoHint)}</span>
+          <span class="meta-note">${escapeHtml(d.ui.demoHint)}</span>
         </div>
         <h2 class="section-title">${escapeHtml(d.ui.demoTitle)}</h2>
         <p class="section-sub">${escapeHtml(d.ui.demoSub)}</p>
       </div>
 
       <div class="pill-group">
-        ${d.demoCases.map((c, idx) => `
-          <button type="button" class="pill-btn ${idx === state.activeDemoIdx ? "active" : ""}" data-demo-idx="${idx}">
-            ${escapeHtml(c.btnLabel)}
-          </button>
-        `).join("")}
+        ${d.demoCases.map((c, idx) => {
+          const active = idx === state.activeDemoIdx;
+          return `
+            <button type="button" class="pill-btn ${active ? "active" : ""}" data-demo-idx="${idx}" aria-pressed="${active ? "true" : "false"}">
+              ${escapeHtml(c.btnLabel)}
+            </button>
+          `;
+        }).join("")}
       </div>
 
       <div class="three-col-grid">
         <div class="item-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div class="row-between">
             <strong style="font-size:13px;">${escapeHtml(d.ui.demoCol1)}</strong>
             <span class="chip chip-green">${escapeHtml(d.ui.demoCol1Tag)}</span>
           </div>
           <p style="margin:0;font-style:italic;font-size:13.5px;">${escapeHtml(demo.input)}</p>
-          <div style="margin-top:auto;padding-top:8px;border-top:1px solid var(--border-subtle);font-size:12px;color:var(--text-muted);">
+          <div class="meta-note" style="margin-top:auto;padding-top:8px;border-top:1px solid var(--border-subtle);">
             ${escapeHtml(d.ui.demoCol1Note)}
           </div>
         </div>
 
         <div class="item-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div class="row-between">
             <strong style="font-size:13px;">${escapeHtml(d.ui.demoCol2)}</strong>
             <span class="chip chip-blue">${escapeHtml(d.ui.demoCol2Tag)}</span>
           </div>
@@ -628,7 +704,7 @@
         </div>
 
         <div class="item-card">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div class="row-between">
             <strong style="font-size:13px;">${escapeHtml(d.ui.demoCol3)}</strong>
             <span class="chip chip-orange">${escapeHtml(d.ui.demoCol3Tag)}</span>
           </div>
@@ -641,12 +717,13 @@
 
     demoEl.querySelectorAll("[data-demo-idx]").forEach(btn => {
       btn.addEventListener("click", () => {
-        state.activeDemoIdx = Number(btn.dataset.demoIdx);
+        const idx = Number(btn.dataset.demoIdx);
+        state.activeDemoIdx = idx;
         renderGlossaryTab();
+        restoreFocus(`[data-demo-idx="${idx}"]`);
       });
     });
 
-    // 2. Copyable AI Tutor Prompts
     const promptsEl = document.getElementById("prompts-container");
     promptsEl.innerHTML = `
       <div>
@@ -656,7 +733,7 @@
       <div class="two-col-grid">
         ${d.aiPrompts.map((p, idx) => `
           <article class="item-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div class="row-between">
               <h3 class="item-title">${escapeHtml(p.title)}</h3>
               <span class="chip chip-${p.tone}">${escapeHtml(p.badge)}</span>
             </div>
@@ -674,7 +751,6 @@
       });
     });
 
-    // 3. Glossary
     const glossEl = document.getElementById("glossary-container");
     glossEl.innerHTML = `
       <div>
@@ -684,7 +760,7 @@
       <div class="two-col-grid">
         ${d.glossary.map(g => `
           <article class="item-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div class="row-between">
               <span class="mono-strong" style="font-size:14px;">${escapeHtml(g.term)}</span>
               <span class="chip chip-${g.tone}">${escapeHtml(g.badge)}</span>
             </div>
@@ -708,9 +784,9 @@
       <div class="three-col-grid">
         ${p.routineSteps.map(s => `
           <article class="item-card">
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div class="row-between">
               <span class="chip chip-${s.tone}">${escapeHtml(s.badge)}</span>
-              <span style="font-size:12px;font-weight:700;color:var(--text-muted);">${escapeHtml(s.role)}</span>
+              <span class="meta-note" style="font-weight:700;">${escapeHtml(s.role)}</span>
             </div>
             <h3 class="item-title">${escapeHtml(s.title)}</h3>
             <p class="item-desc">${escapeHtml(s.desc)}</p>
@@ -725,9 +801,9 @@
           <h2 class="section-title">${escapeHtml(p.hardwareTitle)}</h2>
           <p class="section-sub">${escapeHtml(p.hardwareSub)}</p>
         </div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="stack-sm">
           ${p.hardwareSpecs.map(spec => `
-            <div class="spec-row" style="justify-content:flex-start;align-items:flex-start;">
+            <div class="spec-row" style="justify-content:flex-start;">
               <span class="chip chip-${spec.tone}" style="flex-shrink:0;">${escapeHtml(spec.tag)}</span>
               <span>${escapeHtml(spec.text)}</span>
             </div>
@@ -740,17 +816,17 @@
           <h2 class="section-title">${escapeHtml(p.budgetTitle)}</h2>
           <p class="section-sub">${escapeHtml(p.budgetSub)}</p>
         </div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="stack-sm">
           ${p.budgetRows.map(row => `
             <div class="spec-row">
               <div>
                 <div style="font-weight:700;">${escapeHtml(row.title)}</div>
-                <div style="font-size:12px;color:var(--text-muted);">${escapeHtml(row.sub)}</div>
+                <div class="meta-note">${escapeHtml(row.sub)}</div>
               </div>
               <span class="mono-strong" style="${row.highlight ? "color:var(--c-green);" : ""}">${escapeHtml(row.price)}</span>
             </div>
           `).join("")}
-          <div class="callout callout-green" style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;">
+          <div class="callout callout-green row-between" style="font-weight:800;">
             <span>${escapeHtml(p.budgetTotalLabel)}</span>
             <span class="mono-strong" style="font-size:15px;">${escapeHtml(p.budgetTotalValue)}</span>
           </div>
@@ -769,7 +845,7 @@
             <span class="chip chip-${c.tone}" style="align-self:flex-start;">${escapeHtml(c.badge)}</span>
             <h3 class="item-title">${escapeHtml(c.title)}</h3>
             <p class="item-desc" style="flex:1;">${escapeHtml(c.desc)}</p>
-            <div style="padding-top:8px;border-top:1px solid var(--border-subtle);font-family:ui-monospace,monospace;font-size:12px;color:var(--text-muted);">
+            <div class="meta-note" style="padding-top:8px;border-top:1px solid var(--border-subtle);font-family:ui-monospace,monospace;">
               ${escapeHtml(c.stack)}
             </div>
           </article>
@@ -797,7 +873,7 @@
   function renderAll() {
     renderTopBar();
     renderHeroAndProgress();
-    renderTabs();
+    renderTabs(false);
     renderDay0();
     renderMonthSelector();
     renderMonthDetail();
@@ -831,7 +907,10 @@
       const d = getData();
       if (window.confirm(d.ui.resetConfirm)) {
         state.completed = {};
+        state.syncRestored = false;
+        state.preSyncBackup = null;
         saveProgress();
+        renderTopBar();
         renderHeroAndProgress();
         renderDay0();
         renderMonthSelector();
@@ -843,9 +922,12 @@
       const d = getData();
       copyText(buildSyncUrl(), d.ui.syncCopiedToast);
     });
+
+    window.addEventListener("hashchange", () => {
+      if (applyHashSync()) renderAll();
+    });
   }
 
-  /* ================= BOOT ================= */
   loadState();
   bindGlobalEvents();
   renderAll();

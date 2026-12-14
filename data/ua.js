@@ -18,6 +18,9 @@ window.ROADMAP_DATA.uk = {
     copySyncBtn: "🔗 Зберегти / перенести прогрес (лінк)",
     syncCopiedToast: "Посилання з твоїм прогресом скопійовано! Надішли його собі в Telegram, щоб відкрити на ноутбуці.",
     syncRestoredBanner: "Прогрес успішно відновлено з посилання і збережено в цьому браузері.",
+    undoSync: "Скасувати",
+    syncUndoneToast: "Попередній прогрес повернуто.",
+    manualCopyPrompt: "Скопіюй це посилання / текст вручну:",
     dismiss: "Закрити",
     themeLight: "☀️ Світла",
     themeDark: "🌙 Темна",
@@ -375,7 +378,6 @@ window.ROADMAP_DATA.uk = {
         { label: "Продакшн-система", sub: "Надійна робота", color: "var(--c-green)" }
       ],
       project: "Власний n8n на VPS із глобальним сповіщенням про помилки + перший робочий сценарій в обраному іспанському треку (Power Automate або WhatsApp Business + HubSpot/Pipedrive/Holded).",
-      hasTracks: true,
       tracks: {
         A: {
           title: "Трек А — Найм у компанії / консалтинг (Microsoft Power Platform)",

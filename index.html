@@ -40,14 +40,12 @@
           <button type="button" class="lang-btn" data-lang="uk" aria-pressed="true">🇺🇦 UA</button>
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">🇬🇧 EN</button>
         </div>
-        <button type="button" id="theme-toggle" class="icon-pill-btn" aria-label="Toggle theme">🌙</button>
+        <button type="button" id="theme-toggle" class="icon-pill-btn" aria-pressed="false">🌙</button>
       </div>
     </div>
 
-    <!-- SYNC RESTORED BANNER (hidden by default) -->
     <div id="sync-banner" class="sync-banner hidden" role="status"></div>
 
-    <!-- HERO CARD -->
     <header class="card hero-card">
       <div class="hero-top">
         <div class="hero-copy">
@@ -56,60 +54,45 @@
           <p id="hero-subtitle" class="hero-subtitle"></p>
         </div>
 
-        <!-- PROGRESS WIDGET -->
         <aside class="progress-panel" aria-label="Study progress">
           <div class="progress-header">
             <span id="progress-label" class="progress-label"></span>
             <span id="progress-pct" class="progress-pct">0%</span>
           </div>
-          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+          <div class="progress-track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
             <div id="progress-bar" class="progress-fill" style="width: 0%"></div>
           </div>
           <div class="progress-meta">
             <span id="progress-count"></span>
             <button type="button" id="reset-progress" class="link-btn"></button>
           </div>
-          <div class="progress-actions">
-            <button type="button" id="copy-sync-link" class="sync-btn"></button>
-          </div>
+          <button type="button" id="copy-sync-link" class="sync-btn"></button>
         </aside>
       </div>
 
-      <!-- 4 QUICK STAT CARDS -->
       <div class="stats-grid" id="stats-grid"></div>
     </header>
 
-    <!-- MAIN TABS -->
     <nav class="tabs-bar" role="tablist" id="main-tabs" aria-label="Sections"></nav>
 
-    <!-- MAIN CONTENT -->
     <main class="main-content">
-      <!-- TAB 1: ROADMAP -->
-      <section id="panel-roadmap" class="tab-panel" role="tabpanel">
-        <!-- DAY 0 QUICK START -->
+      <section id="panel-roadmap" class="tab-panel" role="tabpanel" aria-labelledby="tab-roadmap">
         <div id="day0-card" class="card day0-card"></div>
-
-        <!-- 6-MONTH SELECTOR -->
         <div id="month-selector" class="months-grid"></div>
-
-        <!-- ACTIVE MONTH DETAIL -->
         <div id="month-detail" class="card month-detail"></div>
       </section>
 
-      <!-- TAB 2: COURSES -->
-      <section id="panel-courses" class="tab-panel hidden" role="tabpanel">
+      <section id="panel-courses" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-courses">
         <div id="courses-container" class="card section-card"></div>
       </section>
 
-      <!-- TAB 3: GLOSSARY + LIVE DEMO + AI TUTOR -->
-      <section id="panel-glossary" class="tab-panel hidden" role="tabpanel">
+      <section id="panel-glossary" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-glossary">
         <div id="demo-container" class="card section-card"></div>
         <div id="prompts-container" class="card section-card"></div>
         <div id="glossary-container" class="card section-card"></div>
       </section>
 
-      <!-- TAB 4: ROUTINE, BUDGET & PORTFOLIO -->
-      <section id="panel-practice" class="tab-panel hidden" role="tabpanel">
+      <section id="panel-practice" class="tab-panel hidden" role="tabpanel" aria-labelledby="tab-practice">
         <div id="routine-container" class="card section-card"></div>
         <div id="budget-hardware-grid" class="two-col-grid"></div>
         <div id="portfolio-container" class="card section-card"></div>
@@ -117,11 +100,9 @@
       </section>
     </main>
 
-    <!-- FOOTER -->
     <footer class="site-footer" id="site-footer"></footer>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="./data/ua.js"></script>

@@ -18,6 +18,9 @@ window.ROADMAP_DATA.en = {
     copySyncBtn: "🔗 Save / Sync Progress Link",
     syncCopiedToast: "Progress link copied! Send it to yourself (e.g. Telegram) to open the exact same progress on your laptop.",
     syncRestoredBanner: "Progress restored from your shared link and saved in this browser.",
+    undoSync: "Undo",
+    syncUndoneToast: "Previous progress restored.",
+    manualCopyPrompt: "Copy this link / text manually:",
     dismiss: "Dismiss",
     themeLight: "☀️ Light",
     themeDark: "🌙 Dark",
@@ -375,7 +378,6 @@ window.ROADMAP_DATA.en = {
         { label: "Production Flow", sub: "Business-grade", color: "var(--c-green)" }
       ],
       project: "Self-hosted n8n on a VPS with global error alerts + first production-style workflow in your chosen Spain track (Microsoft Power Automate OR WhatsApp Business + HubSpot/Pipedrive/Holded).",
-      hasTracks: true,
       tracks: {
         A: {
           title: "Track A — Salaried Jobs / Consulting (Microsoft Power Platform)",

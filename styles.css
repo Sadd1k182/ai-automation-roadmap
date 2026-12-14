@@ -11,7 +11,6 @@
   --code-bg: #f1f5f9;
   --code-text: #1e293b;
   --primary: #2563eb;
-  --primary-hover: #1d4ed8;
   --primary-fg: #ffffff;
   --secondary: #eaf0f8;
   --secondary-fg: #1e293b;
@@ -36,7 +35,6 @@
   --code-bg: #090f1d;
   --code-text: #e2e8f0;
   --primary: #3b82f6;
-  --primary-hover: #2563eb;
   --primary-fg: #ffffff;
   --secondary: #1c2942;
   --secondary-fg: #e2e8f0;
@@ -537,14 +535,6 @@ button {
   }
 }
 
-.day0-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
 .day0-title-wrap {
   display: flex;
   flex-direction: column;
@@ -819,7 +809,6 @@ button {
 @media (min-width: 780px) {
   .workflow-pipeline {
     flex-direction: row;
-    align-items: stretch;
     gap: 8px;
   }
 }
@@ -992,6 +981,10 @@ button {
 }
 
 .week-title {
+  border: none;
+  background: none;
+  padding: 0;
+  text-align: left;
   font-size: 14px;
   font-weight: 800;
   color: var(--text);
@@ -1029,12 +1022,11 @@ button {
 }
 
 .week-body {
-  padding: 0 15px 15px 45px;
+  padding: 13px 15px 15px 45px;
   display: flex;
   flex-direction: column;
   gap: 12px;
   border-top: 1px dashed var(--border-subtle);
-  padding-top: 13px;
 }
 
 @media (max-width: 520px) {
@@ -1278,6 +1270,31 @@ button {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-weight: 800;
   white-space: nowrap;
+}
+
+.row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.stack-sm {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.meta-note {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.sync-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 /* ================= FOOTER & TOAST ================= */
