@@ -227,7 +227,6 @@
     themeBtn.innerHTML = theme === "dark" ? THEME_ICONS.sun : THEME_ICONS.moon;
     themeBtn.setAttribute("aria-label", themeLabel);
     themeBtn.setAttribute("title", themeLabel);
-    themeBtn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
 
     const banner = document.getElementById("sync-banner");
     if (state.syncRestored) {
