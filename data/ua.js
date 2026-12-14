@@ -3,7 +3,6 @@ window.ROADMAP_DATA = window.ROADMAP_DATA || {};
 window.ROADMAP_DATA.uk = {
   langCode: "uk",
   brandTitle: "AI Automation · План навчання",
-  heroBadges: [],
   heroTitle: "План навчання: AI-автоматизація (6 місяців)",
   heroSubtitle: "Структурований навчальний гід для старту без досвіду в IT: базові інтеграції (JSON, API, Webhooks), n8n, робота з LLM, бази знань (RAG) і підготовка практичних проєктів для віддаленої роботи в Іспанії.",
   ui: {

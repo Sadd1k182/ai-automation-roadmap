@@ -3,7 +3,6 @@ window.ROADMAP_DATA = window.ROADMAP_DATA || {};
 window.ROADMAP_DATA.en = {
   langCode: "en",
   brandTitle: "AI Automation · Study Guide",
-  heroBadges: [],
   heroTitle: "AI Automation Study Guide (6 Months)",
   heroSubtitle: "A structured learning plan for starting without a technical background: integration basics (JSON, APIs, Webhooks), n8n workflows, LLM prompting, knowledge bases (RAG), and portfolio projects for remote roles in Spain.",
   ui: {
