@@ -96,10 +96,10 @@ window.ROADMAP_DATA.uk = {
     steps: [
       {
         id: "d0s1",
-        title: "1. Подивись 15-хвилинний огляд n8n українською",
+        title: "1. Подивись вступний урок по n8n українською",
         desc: "Побачиш на власні очі, як з'єднуються візуальні «кубики» без програмування — це одразу знімає страх перед IT.",
-        linkText: "Відкрити відео на YouTube (UA) ↗",
-        url: "https://www.youtube.com/results?search_query=n8n+%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D1%8E+%D0%B4%D0%BB%D1%8F+%D0%BF%D0%BE%D1%87%D0%B0%D1%82%D0%BA%D1%96%D0%B2%D1%86%D1%96%D0%B2"
+        linkText: "Код без меж — n8n Урок 1: Ознайомлення (UA) ↗",
+        url: "https://www.youtube.com/watch?v=Syf9pOmfJ-M"
       },
       {
         id: "d0s2",
@@ -176,7 +176,7 @@ window.ROADMAP_DATA.uk = {
           ],
           practice: "Створи таблицю із 10 вигаданими туристичними заявками: нехай n8n сам бере нові рядки, відправляє заявки з бюджетом > €2000 у VIP-гілку, а решту — у стандартну.",
           check: "Ти можеш без підказок побудувати розгалуження на 3 різні дії залежно від тексту або числа в заявці.",
-          resource: { name: "YouTube UA: n8n для початківців (вузли, умови, Google Sheets)", url: "https://www.youtube.com/results?search_query=n8n+%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D1%8E+%D0%B4%D0%BB%D1%8F+%D0%BF%D0%BE%D1%87%D0%B0%D1%82%D0%BA%D1%96%D0%B2%D1%86%D1%96%D0%B2", tag: "Free · UA" }
+          resource: { name: "N8N Курс для Новачків (українською · YouTube)", url: "https://www.youtube.com/watch?v=44CzpRsilXw", tag: "Free · UA" }
         },
         {
           id: "m1w4",
@@ -195,7 +195,7 @@ window.ROADMAP_DATA.uk = {
       ],
       courses: [
         { name: "n8n Academy — Foundations & Connected Workflows", tag: "Free · EN", url: "https://learn.n8n.io" },
-        { name: "YouTube UA: n8n українською для початківців", tag: "Free · UA", url: "https://www.youtube.com/results?search_query=n8n+%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D1%8E+%D0%B4%D0%BB%D1%8F+%D0%BF%D0%BE%D1%87%D0%B0%D1%82%D0%BA%D1%96%D0%B2%D1%86%D1%96%D0%B2" },
+        { name: "N8N Курс для Новачків (Мельник Костянтин · YouTube)", tag: "Free · UA", url: "https://www.youtube.com/watch?v=44CzpRsilXw" },
         { name: "Postman Academy — API Fundamentals", tag: "Free · EN", url: "https://academy.postman.com/" },
         { name: "W3Schools — JSON Introduction", tag: "Free · EN", url: "https://www.w3schools.com/js/js_json_intro.asp" }
       ]
@@ -325,7 +325,7 @@ window.ROADMAP_DATA.uk = {
           ],
           practice: "Створи 2–3 невеликі PDF-файли іспанською (прайс екскурсій, правила заселення, політика скасування) і зроби сценарій, який автоматично завантажує їх у Supabase.",
           check: "Ти кладеш новий PDF у папку Google Drive — і через 15 секунд його фрагменти з'являються в таблиці Supabase.",
-          resource: { name: "YouTube EN: n8n + Supabase RAG Step-by-Step", url: "https://www.youtube.com/results?search_query=n8n+supabase+rag+ai+agent+tutorial+beginners", tag: "Free · EN" }
+          resource: { name: "Build a RAG System in n8n with Supabase (Step by Step · YouTube)", url: "https://www.youtube.com/watch?v=O28gf0qX0kY", tag: "Free · EN" }
         },
         {
           id: "m3w3",
@@ -353,12 +353,12 @@ window.ROADMAP_DATA.uk = {
           ],
           practice: "Спробуй «зламати» власного бота: попроси 50% знижки або спитай про тур, якого немає в PDF. Відредагуй промпт так, щоб бот жодного разу не збрехав.",
           check: "Бот впевнено відповідає на питання по прайсу і жодного разу не вигадує інформацію поза базою знань.",
-          resource: { name: "freeCodeCamp — n8n AI Agents & RAG", url: "https://www.youtube.com/results?search_query=freeCodeCamp+n8n+course+for+beginners", tag: "Free · EN" }
+          resource: { name: "freeCodeCamp — n8n Tutorial: Zero to Hero Course (YouTube)", url: "https://www.youtube.com/watch?v=UIf-SlmMays", tag: "Free · EN" }
         }
       ],
       courses: [
         { name: "Udemy: Розділи про RAG та AI-агентів (A. Oberleiter)", tag: "€10–15 · EN", url: "https://www.udemy.com/course/ai-automation-build-llm-apps-ai-agents-with-n8n-apis/" },
-        { name: "YouTube UA: AI-агенти в n8n без коду", tag: "Free · UA", url: "https://www.youtube.com/results?search_query=n8n+AI+%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%B8+%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D1%8E" },
+        { name: "KODARIK — Як створити AI Агента в n8n (Повний гайд · UA)", tag: "Free · UA", url: "https://www.youtube.com/watch?v=cCOO5hVZuG4" },
         { name: "Supabase AI & pgvector Quickstart", tag: "Free · EN", url: "https://supabase.com/docs/guides/ai" }
       ]
     },
@@ -406,7 +406,7 @@ window.ROADMAP_DATA.uk = {
           ],
           practice: "Розгорни n8n на VPS, перенеси свої сценарії з 1–3 місяців і спеціально «зламай» один вузол, щоб отримати миттєве сповіщення про помилку в Telegram.",
           check: "Ти закриваєш ноутбук, пишеш своєму боту з телефона — і він відповідає за 3 секунди.",
-          resource: { name: "YouTube EN: Self-Host n8n on a Budget VPS Step-by-Step", url: "https://www.youtube.com/results?search_query=self+host+n8n+vps+hetzner+hostinger+step+by+step", tag: "Free · EN" }
+          resource: { name: "How To Self-Host n8n in 10 Min (Hetzner + Coolify · Under $5/mo)", url: "https://www.youtube.com/watch?v=8FLswFqh6SU", tag: "Free · EN" }
         },
         {
           id: "m4w2",
@@ -645,16 +645,16 @@ window.ROADMAP_DATA.uk = {
       url: "https://www.udemy.com/course/ai-automation-build-llm-apps-ai-agents-with-n8n-apis/"
     },
     {
-      title: "YouTube Українською: n8n та AI-агенти з нуля",
-      provider: "YouTube · Українські IT-креатори",
+      title: "N8N Курс для Новачків: Створюй AI-агентів без коду",
+      provider: "YouTube · Мельник Костянтин",
       cost: "free",
       costLabel: "100% Безкоштовно",
       lang: "ua",
       langLabel: "UA (українська)",
-      month: "Місяці 1–4",
-      desc: "Покрокові уроки українською: розбір інтерфейсу n8n, JSON, Expressions, підключення ChatGPT/Claude, Telegram-боти, Google Sheets та AI-агенти без коду.",
+      month: "Місяці 1–3",
+      desc: "Покроковий курс українською: знайомство з n8n, вузли, різниця між звичайною автоматизацією та AI-агентом, пам'ять і підключення LLM без коду.",
       tip: "Ідеально, щоб швидко зняти мовний бар'єр на старті перед переходом до англомовної документації.",
-      url: "https://www.youtube.com/results?search_query=n8n+%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D1%8E+%D0%B4%D0%BB%D1%8F+%D0%BF%D0%BE%D1%87%D0%B0%D1%82%D0%BA%D1%96%D0%B2%D1%86%D1%96%D0%B2"
+      url: "https://www.youtube.com/watch?v=44CzpRsilXw"
     },
     {
       title: "Postman Academy — API Fundamentals",
@@ -693,16 +693,16 @@ window.ROADMAP_DATA.uk = {
       url: "https://learn.microsoft.com/en-us/training/paths/power-platform-fundamentals/"
     },
     {
-      title: "freeCodeCamp — n8n Course for Beginners",
-      provider: "freeCodeCamp (YouTube)",
+      title: "freeCodeCamp — n8n Course for Beginners (Full Video)",
+      provider: "freeCodeCamp.org (YouTube)",
       cost: "free",
       costLabel: "100% Безкоштовно",
       lang: "en",
       langLabel: "EN + автосубтитри UA",
       month: "Місяці 1–3",
-      desc: "Повний безкоштовний відеокурс без нав'язливих продажів: від базового n8n, REST API та OAuth2 до створення AI-агентів.",
+      desc: "Повний безкоштовний відеокурс без нав'язливих продажів: від базового n8n, REST API та OAuth2 до створення AI-агентів і WhatsApp-сповіщень.",
       tip: "Чудова 100% безкоштовна альтернатива або доповнення до курсу на Udemy.",
-      url: "https://www.youtube.com/results?search_query=freeCodeCamp+n8n+course+for+beginners"
+      url: "https://www.youtube.com/watch?v=GIZzRGYpCbM"
     },
     {
       title: "HubSpot Academy (CRM & Operations)",
