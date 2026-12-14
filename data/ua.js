@@ -51,13 +51,14 @@ window.ROADMAP_DATA.uk = {
     trackABtn: "Трек А: Найм / Корпорації",
     trackBBtn: "Трек Б: МСБ / Туризм",
     coursesTitle: "Перевірені курси та ресурси (безкоштовні + 1 бюджетний)",
-    coursesSub: "90% бази можна пройти абсолютно безкоштовно. Твоя головна перевага — вільна іспанська, тому в добірці є офіційні безкоштовні курси іспанською.",
+    coursesSub: "90% бази можна пройти абсолютно безкоштовно. Усі навчальні матеріали підібрані англійською та українською — для англомовних уроків зручно вмикати субтитри або автоперекладач у браузері.",
     udemyWarning: "Порада щодо курсу на Udemy (Arnold Oberleiter): це сильний практичний курс (~14,5 год, 4.6★), але не купуй його за повну ціну (€80+) — Udemy регулярно знижує ціну до €10–15. І починай його у 2-му місяці, після безкоштовного базового n8n Academy, щоб не плутатися в основах.",
     courseFilters: [
       { id: "all", label: "Усі" },
       { id: "free", label: "Безкоштовні" },
       { id: "paid", label: "Бюджетні (€10–15)" },
-      { id: "es", label: "Іспанською (ES)" }
+      { id: "ua", label: "Українською (UA)" },
+      { id: "en", label: "Англійською (EN)" }
     ],
     tipPrefix: "Порада:",
     openResource: "Відкрити ресурс ↗",
@@ -95,10 +96,10 @@ window.ROADMAP_DATA.uk = {
     steps: [
       {
         id: "d0s1",
-        title: "1. Подивись 15-хвилинний огляд n8n іспанською",
+        title: "1. Подивись 15-хвилинний огляд n8n українською",
         desc: "Побачиш на власні очі, як з'єднуються візуальні «кубики» без програмування — це одразу знімає страх перед IT.",
-        linkText: "Відкрити відео на YouTube (ES) ↗",
-        url: "https://www.youtube.com/results?search_query=que+es+n8n+desde+cero+principiantes"
+        linkText: "Відкрити відео на YouTube (UA) ↗",
+        url: "https://www.youtube.com/results?search_query=n8n+%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D1%8E+%D0%B4%D0%BB%D1%8F+%D0%BF%D0%BE%D1%87%D0%B0%D1%82%D0%BA%D1%96%D0%B2%D1%86%D1%96%D0%B2"
       },
       {
         id: "d0s2",
@@ -175,7 +176,7 @@ window.ROADMAP_DATA.uk = {
           ],
           practice: "Створи таблицю із 10 вигаданими туристичними заявками: нехай n8n сам бере нові рядки, відправляє заявки з бюджетом > €2000 у VIP-гілку, а решту — у стандартну.",
           check: "Ти можеш без підказок побудувати розгалуження на 3 різні дії залежно від тексту або числа в заявці.",
-          resource: { name: "YouTube ES: Curso de n8n desde cero (вузли та логіка)", url: "https://www.youtube.com/results?search_query=curso+n8n+desde+cero+if+switch+google+sheets", tag: "Free · ES" }
+          resource: { name: "YouTube UA: n8n для початківців (вузли, умови, Google Sheets)", url: "https://www.youtube.com/results?search_query=n8n+%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D1%8E+%D0%B4%D0%BB%D1%8F+%D0%BF%D0%BE%D1%87%D0%B0%D1%82%D0%BA%D1%96%D0%B2%D1%86%D1%96%D0%B2", tag: "Free · UA" }
         },
         {
           id: "m1w4",
@@ -194,7 +195,7 @@ window.ROADMAP_DATA.uk = {
       ],
       courses: [
         { name: "n8n Academy — Foundations & Connected Workflows", tag: "Free · EN", url: "https://learn.n8n.io" },
-        { name: "YouTube ES: Curso de n8n desde cero", tag: "Free · ES", url: "https://www.youtube.com/results?search_query=curso+n8n+desde+cero+principiantes" },
+        { name: "YouTube UA: n8n українською для початківців", tag: "Free · UA", url: "https://www.youtube.com/results?search_query=n8n+%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D1%8E+%D0%B4%D0%BB%D1%8F+%D0%BF%D0%BE%D1%87%D0%B0%D1%82%D0%BA%D1%96%D0%B2%D1%86%D1%96%D0%B2" },
         { name: "Postman Academy — API Fundamentals", tag: "Free · EN", url: "https://academy.postman.com/" },
         { name: "W3Schools — JSON Introduction", tag: "Free · EN", url: "https://www.w3schools.com/js/js_json_intro.asp" }
       ]
@@ -324,7 +325,7 @@ window.ROADMAP_DATA.uk = {
           ],
           practice: "Створи 2–3 невеликі PDF-файли іспанською (прайс екскурсій, правила заселення, політика скасування) і зроби сценарій, який автоматично завантажує їх у Supabase.",
           check: "Ти кладеш новий PDF у папку Google Drive — і через 15 секунд його фрагменти з'являються в таблиці Supabase.",
-          resource: { name: "YouTube ES: RAG con n8n y Supabase paso a paso", url: "https://www.youtube.com/results?search_query=n8n+supabase+rag+tutorial+español", tag: "Free · ES" }
+          resource: { name: "YouTube EN: n8n + Supabase RAG Step-by-Step", url: "https://www.youtube.com/results?search_query=n8n+supabase+rag+ai+agent+tutorial+beginners", tag: "Free · EN" }
         },
         {
           id: "m3w3",
@@ -357,7 +358,7 @@ window.ROADMAP_DATA.uk = {
       ],
       courses: [
         { name: "Udemy: Розділи про RAG та AI-агентів (A. Oberleiter)", tag: "€10–15 · EN", url: "https://www.udemy.com/course/ai-automation-build-llm-apps-ai-agents-with-n8n-apis/" },
-        { name: "YouTube ES: RAG y Agentes IA con n8n + Supabase", tag: "Free · ES", url: "https://www.youtube.com/results?search_query=n8n+supabase+rag+tutorial+español" },
+        { name: "YouTube UA: AI-агенти в n8n без коду", tag: "Free · UA", url: "https://www.youtube.com/results?search_query=n8n+AI+%D0%B0%D0%B3%D0%B5%D0%BD%D1%82%D0%B8+%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D1%8E" },
         { name: "Supabase AI & pgvector Quickstart", tag: "Free · EN", url: "https://supabase.com/docs/guides/ai" }
       ]
     },
@@ -383,7 +384,7 @@ window.ROADMAP_DATA.uk = {
           title: "Трек А — Найм у компанії / консалтинг (Microsoft Power Platform)",
           desc: "Оптимальний вибір, якщо ціль — стабільний трудовий контракт (remote/hybrid) в іспанській компанії або IT-консалтингу. В Іспанії дуже високий попит на Power Automate + Copilot Studio, а логіка після n8n переноситься за 1–2 тижні.",
           roles: "Вакансії-орієнтири: Junior Power Platform Consultant, Automation Specialist, Digital Operations.",
-          tip: "Офіційний шлях Microsoft Learn PL-900 повністю безкоштовний і доступний чудовою іспанською мовою."
+          tip: "Офіційний шлях Microsoft Learn PL-900 повністю безкоштовний англійською (за потреби мову сторінки можна перемкнути прямо на сайті)."
         },
         B: {
           title: "Трек Б — Локальний сервісний бізнес / туризм / autónomo (WhatsApp + CRM)",
@@ -405,7 +406,7 @@ window.ROADMAP_DATA.uk = {
           ],
           practice: "Розгорни n8n на VPS, перенеси свої сценарії з 1–3 місяців і спеціально «зламай» один вузол, щоб отримати миттєве сповіщення про помилку в Telegram.",
           check: "Ти закриваєш ноутбук, пишеш своєму боту з телефона — і він відповідає за 3 секунди.",
-          resource: { name: "YouTube ES: Instalar n8n en VPS barato paso a paso", url: "https://www.youtube.com/results?search_query=instalar+n8n+vps+hostinger+hetzner+español", tag: "Free · ES" }
+          resource: { name: "YouTube EN: Self-Host n8n on a Budget VPS Step-by-Step", url: "https://www.youtube.com/results?search_query=self+host+n8n+vps+hetzner+hostinger+step+by+step", tag: "Free · EN" }
         },
         {
           id: "m4w2",
@@ -431,9 +432,9 @@ window.ROADMAP_DATA.uk = {
             "Як у бізнесі виглядають воронки продажів (Leads → Deals → Tasks)",
             "Базова гігієна GDPR в Іспанії (не зливати персональні дані клієнтів у публічні логи)"
           ],
-          practice: "Трек А: пройди перші модулі PL-900 іспанською та зроби тестовий Cloud Flow. Трек Б: створи безкоштовний акаунт HubSpot, налаштуй воронку для турфірми і підключи його до n8n.",
+          practice: "Трек А: пройди перші модулі PL-900 на Microsoft Learn та зроби тестовий Cloud Flow. Трек Б: створи безкоштовний акаунт HubSpot, налаштуй воронку для турфірми і підключи його до n8n.",
           check: "Ти розумієш інтерфейс і бізнес-логіку інструментів свого обраного треку.",
-          resource: { name: "Microsoft Learn PL-900 (ES) / HubSpot Academy (ES)", url: "https://learn.microsoft.com/es-es/training/paths/power-platform-fundamentals/", tag: "Free · ES" }
+          resource: { name: "Microsoft Learn — PL-900 Power Platform Fundamentals", url: "https://learn.microsoft.com/en-us/training/paths/power-platform-fundamentals/", tag: "Free · EN" }
         },
         {
           id: "m4w4",
@@ -447,12 +448,12 @@ window.ROADMAP_DATA.uk = {
           ],
           practice: "Додай Sticky Notes (пояснення іспанською) до своїх сценаріїв, налаштуй перевірку на дублікат клієнта в CRM і перевір роботу при 20 швидких запитах поспіль.",
           check: "Твій сценарій виглядає охайно, не створює дублікатів у CRM і захищений від випадкового перевитрачання балансу.",
-          resource: { name: "HubSpot Academy (Безкоштовно іспанською)", url: "https://academy.hubspot.es/", tag: "Free · ES" }
+          resource: { name: "HubSpot Academy — Free CRM & Operations Courses", url: "https://academy.hubspot.com/", tag: "Free · EN" }
         }
       ],
       courses: [
-        { name: "Трек А: Microsoft Learn PL-900 (Іспанською!)", tag: "Free · ES", url: "https://learn.microsoft.com/es-es/training/paths/power-platform-fundamentals/" },
-        { name: "Трек Б: HubSpot Academy (Іспанською!)", tag: "Free · ES", url: "https://academy.hubspot.es/" },
+        { name: "Трек А: Microsoft Learn — PL-900 Power Platform", tag: "Free · EN", url: "https://learn.microsoft.com/en-us/training/paths/power-platform-fundamentals/" },
+        { name: "Трек Б: HubSpot Academy — CRM & Ops", tag: "Free · EN", url: "https://academy.hubspot.com/" },
         { name: "n8n Docs — Code Node & Error Handling", tag: "Free · EN", url: "https://docs.n8n.io/code/code-node/" }
       ]
     },
@@ -637,23 +638,23 @@ window.ROADMAP_DATA.uk = {
       cost: "paid",
       costLabel: "~€10–15 (на знижках)",
       lang: "en",
-      langLabel: "EN + субтитри ES/EN",
+      langLabel: "EN + субтитри EN/UA",
       month: "Місяці 2–4",
       desc: "Сильний практичний відеокурс (~14,5 год, ~4.6★): n8n, APIs, OpenAI, Claude, RAG, MCP, AI-агенти та реальні бізнес-сценарії (пошта, Airtable, бази знань).",
-      tip: "Купуй тільки на розпродажі Udemy (€10–15) і вмикай іспанські субтитри. Починай із 2-го місяця.",
+      tip: "Купуй тільки на розпродажі Udemy (€10–15) і за потреби вмикай англійські субтитри. Починай із 2-го місяця.",
       url: "https://www.udemy.com/course/ai-automation-build-llm-apps-ai-agents-with-n8n-apis/"
     },
     {
-      title: "Curso de n8n desde CERO (Плейлисти іспанською)",
-      provider: "YouTube · Іспаномовні автори",
+      title: "YouTube Українською: n8n та AI-агенти з нуля",
+      provider: "YouTube · Українські IT-креатори",
       cost: "free",
       costLabel: "100% Безкоштовно",
-      lang: "es",
-      langLabel: "ES (іспанська)",
+      lang: "ua",
+      langLabel: "UA (українська)",
       month: "Місяці 1–4",
-      desc: "Повноцінні 3–6 годинні курси іспанською з фокусом на локальний бізнес, WhatsApp, Gmail, Google Sheets, CRM та AI-агентів.",
-      tip: "Одразу звикаєш до іспанської бізнес-термінології, яку будеш використовувати на співбесідах і з клієнтами.",
-      url: "https://www.youtube.com/results?search_query=curso+n8n+desde+cero+principiantes+ia"
+      desc: "Покрокові уроки українською: розбір інтерфейсу n8n, JSON, Expressions, підключення ChatGPT/Claude, Telegram-боти, Google Sheets та AI-агенти без коду.",
+      tip: "Ідеально, щоб швидко зняти мовний бар'єр на старті перед переходом до англомовної документації.",
+      url: "https://www.youtube.com/results?search_query=n8n+%D1%83%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D1%81%D1%8C%D0%BA%D0%BE%D1%8E+%D0%B4%D0%BB%D1%8F+%D0%BF%D0%BE%D1%87%D0%B0%D1%82%D0%BA%D1%96%D0%B2%D1%86%D1%96%D0%B2"
     },
     {
       title: "Postman Academy — API Fundamentals",
@@ -673,7 +674,7 @@ window.ROADMAP_DATA.uk = {
       cost: "free",
       costLabel: "100% Безкоштовно",
       lang: "en",
-      langLabel: "EN + субтитри ES",
+      langLabel: "EN + субтитри EN",
       month: "Місяць 2",
       desc: "Короткий культовий курс (~1,5 год): як писати надійні системні промпти, отримувати суворий JSON, класифікувати й витягувати дані.",
       tip: "Не лякайся слова «Developers» — просто ігноруй Python-обгортку і перенось самі правила промптів у n8n.",
@@ -684,12 +685,12 @@ window.ROADMAP_DATA.uk = {
       provider: "Microsoft Learn (Офіційно)",
       cost: "free",
       costLabel: "100% Безкоштовно",
-      lang: "es",
-      langLabel: "ES (іспанська)",
+      lang: "en",
+      langLabel: "EN (офіційний курс)",
       month: "Місяць 4 (Трек А)",
-      desc: "Офіційна іспаномовна програма Microsoft по Power Automate, Copilot Studio та Dataverse. Головний трамплін в іспанські корпорації й консалтинг.",
+      desc: "Офіційна навчальна програма Microsoft по Power Automate, Copilot Studio та Dataverse. Головний трамплін у корпорації й консалтинг.",
       tip: "Логіка Power Automate майже така сама, як у n8n — після 3 місяців у n8n засвоюється дуже легко.",
-      url: "https://learn.microsoft.com/es-es/training/paths/power-platform-fundamentals/"
+      url: "https://learn.microsoft.com/en-us/training/paths/power-platform-fundamentals/"
     },
     {
       title: "freeCodeCamp — n8n Course for Beginners",
@@ -697,7 +698,7 @@ window.ROADMAP_DATA.uk = {
       cost: "free",
       costLabel: "100% Безкоштовно",
       lang: "en",
-      langLabel: "EN + автосубтитри ES",
+      langLabel: "EN + автосубтитри UA",
       month: "Місяці 1–3",
       desc: "Повний безкоштовний відеокурс без нав'язливих продажів: від базового n8n, REST API та OAuth2 до створення AI-агентів.",
       tip: "Чудова 100% безкоштовна альтернатива або доповнення до курсу на Udemy.",
@@ -708,12 +709,12 @@ window.ROADMAP_DATA.uk = {
       provider: "HubSpot",
       cost: "free",
       costLabel: "100% Безкоштовно",
-      lang: "es",
-      langLabel: "ES (іспанська)",
+      lang: "en",
+      langLabel: "EN (офіційний курс)",
       month: "Місяць 4 (Трек Б)",
-      desc: "Безкоштовні курси іспанською про CRM-воронки, ліди, угоди та автоматизацію клієнтського сервісу для малого і середнього бізнесу.",
+      desc: "Безкоштовні курси про CRM-воронки, ліди, угоди та автоматизацію клієнтського сервісу для малого і середнього бізнесу.",
       tip: "Навчишся говорити з власниками бізнесу про продажі й прибуток, а не просто «про технічні вузли».",
-      url: "https://academy.hubspot.es/"
+      url: "https://academy.hubspot.com/"
     },
     {
       title: "Supabase AI & pgvector Documentation",

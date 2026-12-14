@@ -600,7 +600,8 @@
     const filtered = d.courses.filter(c => {
       if (state.activeCourseFilter === "free") return c.cost === "free";
       if (state.activeCourseFilter === "paid") return c.cost === "paid";
-      if (state.activeCourseFilter === "es") return c.lang === "es";
+      if (state.activeCourseFilter === "ua") return c.lang === "ua";
+      if (state.activeCourseFilter === "en") return c.lang === "en";
       return true;
     });
 
@@ -632,7 +633,7 @@
           <article class="item-card">
             <div class="badge-row" style="align-items:center;">
               <span class="chip ${c.cost === "free" ? "chip-green" : "chip-amber"}">${escapeHtml(c.costLabel)}</span>
-              <span class="chip ${c.lang === "es" ? "chip-orange" : "chip-blue"}">${escapeHtml(c.langLabel)}</span>
+              <span class="chip ${c.lang === "ua" ? "chip-orange" : "chip-blue"}">${escapeHtml(c.langLabel)}</span>
               <span class="meta-note" style="margin-left:auto;font-family:ui-monospace,monospace;">${escapeHtml(c.month)}</span>
             </div>
             <div>
