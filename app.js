@@ -257,9 +257,6 @@
 
   function renderHeroAndProgress() {
     const d = getData();
-    document.getElementById("hero-badges").innerHTML = d.heroBadges
-      .map(b => `<span class="chip chip-${b.tone}">${escapeHtml(b.text)}</span>`)
-      .join("");
     document.getElementById("hero-title").textContent = d.heroTitle;
     document.getElementById("hero-subtitle").textContent = d.heroSubtitle;
 
