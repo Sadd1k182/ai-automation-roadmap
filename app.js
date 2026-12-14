@@ -257,9 +257,16 @@
 
   function renderHeroAndProgress() {
     const d = getData();
-    document.getElementById("hero-badges").innerHTML = d.heroBadges
-      .map(b => `<span class="chip chip-${b.tone}">${escapeHtml(b.text)}</span>`)
-      .join("");
+    const badgesEl = document.getElementById("hero-badges");
+    if (d.heroBadges && d.heroBadges.length > 0) {
+      badgesEl.classList.remove("hidden");
+      badgesEl.innerHTML = d.heroBadges
+        .map(b => `<span class="chip chip-${b.tone}">${escapeHtml(b.text)}</span>`)
+        .join("");
+    } else {
+      badgesEl.classList.add("hidden");
+      badgesEl.innerHTML = "";
+    }
     document.getElementById("hero-title").textContent = d.heroTitle;
     document.getElementById("hero-subtitle").textContent = d.heroSubtitle;
 

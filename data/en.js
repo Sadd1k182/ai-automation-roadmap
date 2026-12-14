@@ -2,14 +2,10 @@ window.ROADMAP_DATA = window.ROADMAP_DATA || {};
 
 window.ROADMAP_DATA.en = {
   langCode: "en",
-  brandTitle: "AI Automation Roadmap",
-  heroBadges: [
-    { text: "Zero to Job-Ready · No Code Start", tone: "blue" },
-    { text: "Remote · Spain 2027", tone: "violet" },
-    { text: "Tourism + Fluent Spanish", tone: "orange" }
-  ],
-  heroTitle: "Step-by-Step AI Automation Study Plan (6 Months)",
-  heroSubtitle: "A visual, jargon-free roadmap for a complete non-technical beginner: spend 1.5–2 hours/day mastering n8n, APIs, AI Agents, and RAG, turn tourism domain knowledge + fluent Spanish into a real portfolio, and land a remote role or first clients.",
+  brandTitle: "AI Automation · Study Guide",
+  heroBadges: [],
+  heroTitle: "AI Automation Study Guide (6 Months)",
+  heroSubtitle: "A structured learning plan for starting without a technical background: integration basics (JSON, APIs, Webhooks), n8n workflows, LLM prompting, knowledge bases (RAG), and portfolio projects for remote roles in Spain.",
   ui: {
     progressLabel: "Overall Progress",
     progressCount: (done, total) => `${done} of ${total} weeks completed`,
@@ -50,13 +46,13 @@ window.ROADMAP_DATA.en = {
     trackSub: "Both tracks build directly on your n8n foundation — toggle to compare.",
     trackABtn: "Track A: Corporate / Hiring",
     trackBBtn: "Track B: Local SMBs / Tourism",
-    coursesTitle: "Curated Beginner Courses (Free + 1 Budget Pick)",
-    coursesSub: "90% of this roadmap is completely free. All learning resources prioritize English and Ukrainian — use built-in captions or Chrome page translation whenever helpful.",
-    udemyWarning: "Tip on the Udemy course (Arnold Oberleiter): it's a very practical course (~14.5h, 4.6★), but never buy it at full price (€80+) — Udemy runs €10–15 sales weekly. Start it in Month 2 after finishing the free n8n Academy Foundations so the basics feel natural.",
+    coursesTitle: "Courses & Learning Resources",
+    coursesSub: "Most of the curriculum can be completed for free. Learning resources prioritize English and Ukrainian — use captions or browser translation whenever helpful.",
+    udemyWarning: "Note on the Udemy course (Arnold Oberleiter): it's a practical course (~14.5h, ~4.6★), but avoid paying full price (€80+) — Udemy regularly discounts it to €10–15. It's easiest to start in Month 2 after finishing the free n8n Academy basics.",
     courseFilters: [
       { id: "all", label: "All" },
-      { id: "free", label: "100% Free" },
-      { id: "paid", label: "Budget (€10–15)" },
+      { id: "free", label: "Free" },
+      { id: "paid", label: "Paid (€10–15)" },
       { id: "ua", label: "Ukrainian (UA)" },
       { id: "en", label: "English (EN)" }
     ],
@@ -89,29 +85,29 @@ window.ROADMAP_DATA.en = {
     { icon: "trend", tone: "violet", kicker: "Spain Benchmark", value: "€18k–€30k junior", sub: "€35k–€55k mid-level" }
   ],
   day0: {
-    badge: "Day 0 · Try Tonight (€0)",
-    title: "Test-drive AI Automation in 30 minutes (no installs)",
-    sub: "You don't need to commit to 6 months on day one. Do these 3 easy steps tonight to see if this clicks for you:",
+    badge: "Getting Started · Day 0",
+    title: "First 30 minutes — quick overview",
+    sub: "Three short introductory steps to see how workflow automation works before starting Month 1:",
     doneCount: (done, total) => `${done}/${total} done`,
     steps: [
       {
         id: "d0s1",
         title: "1. Watch a beginner n8n intro lesson in Ukrainian",
-        desc: "See visual workflow blocks snapping together without traditional coding — instantly removes the fear of IT.",
+        desc: "A short walkthrough showing how visual workflows and nodes connect without traditional coding.",
         linkText: "Code Bez Mezh — n8n Lesson 1 Overview (UA) ↗",
         url: "https://www.youtube.com/watch?v=Syf9pOmfJ-M"
       },
       {
         id: "d0s2",
-        title: "2. Understand JSON in 5 minutes",
-        desc: "Skim W3Schools' visual JSON example or play with the Interactive Demo in Tab 3 above — it's just labeled boxes.",
+        title: "2. Read a 5-minute JSON overview",
+        desc: "Skim W3Schools' short JSON intro or check the Interactive Demo in Tab 3 to see how data is structured.",
         linkText: "JSON 5-min guide ↗",
         url: "https://www.w3schools.com/js/js_json_intro.asp"
       },
       {
         id: "d0s3",
         title: "3. Open the free official n8n Academy",
-        desc: "Interactive beginner lessons straight from the n8n team with hands-on exercises and free badges.",
+        desc: "Official text-based lessons from the n8n team with hands-on exercises and quizzes.",
         linkText: "Open n8n Academy ↗",
         url: "https://learn.n8n.io"
       }
@@ -230,7 +226,7 @@ window.ROADMAP_DATA.en = {
           ],
           practice: "Add your API key to n8n Credentials, set Temperature = 0.1, run 20 test prompts, and inspect actual token spend in your provider dashboard.",
           check: "You know where to monitor API spend and why structured tasks need low temperature.",
-          resource: { name: "Udemy: AI Automation with n8n & APIs (Start here!)", url: "https://www.udemy.com/course/ai-automation-build-llm-apps-ai-agents-with-n8n-apis/", tag: "€10–15 · EN" }
+          resource: { name: "Udemy: AI Automation with n8n & APIs (course start)", url: "https://www.udemy.com/course/ai-automation-build-llm-apps-ai-agents-with-n8n-apis/", tag: "€10–15 · EN" }
         },
         {
           id: "m2w2",
@@ -497,7 +493,7 @@ window.ROADMAP_DATA.en = {
             "Realistic Spanish docs (check-in, transfers, tours, parking, cancellation terms)",
             "Chat memory + seamless ES/EN language handling",
             "Automatic human escalation for complaints or custom requests",
-            "Live \"wow\" moment: upload a new price PDF → bot knows it immediately"
+            "Live demonstration: upload a new price PDF and show the bot using the updated info"
           ],
           practice: "Rehearse a live 2-minute walkthrough covering a pricing query, a follow-up question, and a trick question.",
           check: "Natural Spanish replies, zero hallucinations, smooth escalation.",
@@ -624,12 +620,12 @@ window.ROADMAP_DATA.en = {
       title: "n8n Academy (Official Courses)",
       provider: "n8n.io",
       cost: "free",
-      costLabel: "100% Free",
+      costLabel: "Free",
       lang: "en",
       langLabel: "EN (simple text)",
       month: "Months 1–3",
-      desc: "Best no-fluff starting point: official interactive modules (Foundations, Connected Workflows, AI in Practice) with hands-on exercises inside n8n and verifiable badges.",
-      tip: "Very easy to read with Chrome's built-in page translator if English is basic.",
+      desc: "Official interactive modules (Foundations, Connected Workflows, AI in Practice) with hands-on exercises inside n8n and completion badges.",
+      tip: "Easy to read with Chrome's built-in page translator if English is basic.",
       url: "https://learn.n8n.io"
     },
     {
@@ -640,91 +636,91 @@ window.ROADMAP_DATA.en = {
       lang: "en",
       langLabel: "EN + EN/UA subs",
       month: "Months 2–4",
-      desc: "High-impact hands-on video course (~14.5h, ~4.6★): n8n, APIs, OpenAI, Claude, RAG, MCP, AI Agents, and real business pipelines (Gmail, Airtable, knowledge bases).",
-      tip: "Only buy during Udemy's regular €10–15 sales and turn on English captions if helpful. Start in Month 2.",
+      desc: "Practical video course (~14.5h, ~4.6★): n8n, APIs, OpenAI, Claude, RAG, MCP, AI Agents, and business workflows (Gmail, Airtable, knowledge bases).",
+      tip: "Buy only during Udemy's regular €10–15 sales and enable English captions if helpful. Best started in Month 2.",
       url: "https://www.udemy.com/course/ai-automation-build-llm-apps-ai-agents-with-n8n-apis/"
     },
     {
       title: "N8N Beginner Course: Build No-Code AI Agents (Ukrainian)",
       provider: "YouTube · Kostiantyn Melnyk",
       cost: "free",
-      costLabel: "100% Free",
+      costLabel: "Free",
       lang: "ua",
       langLabel: "UA (Ukrainian)",
       month: "Months 1–3",
       desc: "Step-by-step course in Ukrainian covering the n8n editor, nodes, classic automation vs. AI agents, chat memory, and connecting LLMs without code.",
-      tip: "Great zero-friction starting point in native Ukrainian before switching to English docs.",
+      tip: "Convenient starting point in Ukrainian before moving into English documentation.",
       url: "https://www.youtube.com/watch?v=44CzpRsilXw"
     },
     {
       title: "Postman Academy — API Fundamentals",
       provider: "Postman",
       cost: "free",
-      costLabel: "100% Free",
+      costLabel: "Free",
       lang: "en",
       langLabel: "EN",
       month: "Month 1",
-      desc: "Interactive playground that removes all fear of APIs: GET/POST requests, reading JSON responses, auth tokens, and HTTP status codes.",
-      tip: "Includes a free official badge you can showcase on LinkedIn.",
+      desc: "Interactive API fundamentals course: GET/POST requests, reading JSON responses, auth tokens, and HTTP status codes.",
+      tip: "Includes a free completion badge.",
       url: "https://academy.postman.com/"
     },
     {
       title: "ChatGPT Prompt Engineering for Developers",
       provider: "DeepLearning.AI (Andrew Ng + OpenAI)",
       cost: "free",
-      costLabel: "100% Free",
+      costLabel: "Free",
       lang: "en",
       langLabel: "EN + EN subs",
       month: "Month 2",
-      desc: "Classic 1.5-hour short course: writing reliable system prompts, forcing strict JSON outputs, classifying, and extracting data without hallucinations.",
-      tip: "Ignore the word \"Developers\" — skip the Python wrapper and apply the exact prompt techniques directly in n8n.",
+      desc: "Short 1.5-hour course on writing clear system prompts, strict JSON outputs, classification, and data extraction.",
+      tip: "You can skip the Python boilerplate and apply the prompt techniques directly in n8n.",
       url: "https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/"
     },
     {
       title: "Microsoft Learn: PL-900 Power Platform Fundamentals",
       provider: "Microsoft Learn (Official)",
       cost: "free",
-      costLabel: "100% Free",
+      costLabel: "Free",
       lang: "en",
       langLabel: "EN (official)",
       month: "Month 4 (Track A)",
-      desc: "Official Microsoft learning path covering Power Automate, Copilot Studio, and Dataverse. Top entry path into enterprises and consultancies.",
-      tip: "Power Automate logic mirrors n8n closely — after 3 months of n8n, it clicks fast.",
+      desc: "Official Microsoft learning path covering Power Automate, Copilot Studio, and Dataverse for corporate and consulting roles.",
+      tip: "Power Automate logic mirrors n8n closely, making it straightforward after 3 months of practice.",
       url: "https://learn.microsoft.com/en-us/training/paths/power-platform-fundamentals/"
     },
     {
       title: "freeCodeCamp — n8n Course for Beginners (Full Video)",
       provider: "freeCodeCamp.org (YouTube)",
       cost: "free",
-      costLabel: "100% Free",
+      costLabel: "Free",
       lang: "en",
       langLabel: "EN + auto UA subs",
       month: "Months 1–3",
-      desc: "Full-length ad-free video course covering n8n fundamentals, REST APIs, OAuth2, AI chatbots, and WhatsApp notification workflows.",
-      tip: "Excellent 100% free alternative or companion to the Udemy course.",
+      desc: "Full-length free video course covering n8n fundamentals, REST APIs, OAuth2, AI chatbots, and WhatsApp notification workflows.",
+      tip: "Good free alternative or companion to the Udemy course.",
       url: "https://www.youtube.com/watch?v=GIZzRGYpCbM"
     },
     {
       title: "HubSpot Academy (CRM & Service Ops)",
       provider: "HubSpot",
       cost: "free",
-      costLabel: "100% Free",
+      costLabel: "Free",
       lang: "en",
       langLabel: "EN (official)",
       month: "Month 4 (Track B)",
       desc: "Free courses explaining CRM pipelines, leads, deals, and customer service automation for small and mid-sized businesses.",
-      tip: "Helps you speak business owners' language (sales & retention), not just tech jargon.",
+      tip: "Useful for understanding how sales and support teams structure CRM pipelines.",
       url: "https://academy.hubspot.com/"
     },
     {
       title: "Supabase AI & pgvector Documentation",
       provider: "Supabase",
       cost: "free",
-      costLabel: "100% Free",
+      costLabel: "Free",
       lang: "en",
       langLabel: "EN",
       month: "Month 3",
-      desc: "Practical guide to storing company PDFs and running semantic vector search (RAG) on Supabase's generous free tier.",
+      desc: "Guide to storing company PDFs and running semantic vector search (RAG) on Supabase's free tier.",
       tip: "Pair with n8n's built-in Supabase Vector Store node — no manual backend coding needed.",
       url: "https://supabase.com/docs/guides/ai"
     },
@@ -732,12 +728,12 @@ window.ROADMAP_DATA.en = {
       title: "W3Schools — JSON Introduction",
       provider: "W3Schools",
       cost: "free",
-      costLabel: "100% Free",
+      costLabel: "Free",
       lang: "en",
       langLabel: "EN (minimal text)",
       month: "Month 1",
-      desc: "30-minute visual cheat sheet covering objects { }, arrays [ ], and key-value pairs. Removes data-format anxiety on Day 1.",
-      tip: "Do this on Day 0 or Day 1 for an instant confidence boost.",
+      desc: "Short 20–30 minute reference covering objects { }, arrays [ ], and key-value pairs.",
+      tip: "Helpful to skim right at the start before building workflows.",
       url: "https://www.w3schools.com/js/js_json_intro.asp"
     }
   ],
